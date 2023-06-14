@@ -1,7 +1,7 @@
 # Menu
 
-* ### [Home](https://github.com/jamiegonzalez/idk/wiki)
-* ### [Getting Started](https://github.com/jamiegonzalez/idk/wiki/Getting-Started)
-* ### [Data Preprocessing](https://github.com/jamiegonzalez/idk/wiki/Data-Preprocessing)
-* ### [Tutorial](https://github.com/jamiegonzalez/idk/wiki/Tutorial)
-* ### [Files](https://github.com/jamiegonzalez/idk/wiki/Files)
+* ### [Home](https://github.com/gaffreylab/EEG-microstate-tutorial/wiki)
+* ### [Getting Started](https://github.com/gaffreylab/EEG-microstate-tutorial/wiki/Getting-Started)
+* ### [Data Preprocessing](https://github.com/gaffreylab/EEG-microstate-tutorial/wiki/Data-Preprocessing)
+* ### [Tutorial](https://github.com/gaffreylab/EEG-microstate-tutorial/wiki/Tutorial)
+* ### [Files](https://github.com/gaffreylab/EEG-microstate-tutorial/wiki/Files)
