@@ -29,7 +29,7 @@ All preprocessing is performed in [EEGLAB](https://sccn.ucsd.edu/eeglab/index.ph
 
 ### Data Details
 
-Tutorial EEG data can be downloaded from the [Files](https://github.com/jamiegonzalez/idk/wiki/Files) tab of this Wiki. 
+Tutorial EEG data can be downloaded from the [Files](https://github.com/gaffreylab/EEG-microstate-tutorial/wiki/Files) tab of this Wiki. 
 
 This tutorial's manuscript [INSERT CITATION WITH LINK] includes EEG data acquisition details. Briefly... 
 * Infants watched up to 10, 90-second videos (i.e., they watched as much as they could before getting fussy).
@@ -67,7 +67,7 @@ The following folder structure is recommended:
 
 ## Preprocessing Steps
 
-Scripts can be downloaded from the [Files](https://github.com/jamiegonzalez/idk/wiki/Files) tab of this Wiki. 
+Scripts can be downloaded from the [Files](https://github.com/gaffreylab/EEG-microstate-tutorial/wiki/Files) tab of this Wiki. 
 
 Six scripts are included:
 * Script 1: **preparation.m**
@@ -106,7 +106,7 @@ This script is not automated, and each part or chunk of code within it must be e
 
 6. Delete trials that should not be included in analyses. This is done by hand in the EEGLAB GUI based on information logged in a spreadsheet.
 * Recall from earlier: _Sometimes a trial was recorded even though some or all of it should not be used in analyses._
-* Spreadsheet can be downloaded from the [Files](https://github.com/jamiegonzalez/idk/wiki/Files) tab of this Wiki. 
+* Spreadsheet can be downloaded from the [Files](https://github.com/gaffreylab/EEG-microstate-tutorial/wiki/Files) tab of this Wiki. 
 
 ![script_1_2](https://github.com/jamiegonzalez/idk/assets/131913466/7eb858bf-bb40-4728-a47a-0f2e8e6be1a0)
 
