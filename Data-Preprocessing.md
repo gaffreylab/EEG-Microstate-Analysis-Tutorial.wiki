@@ -89,7 +89,7 @@ This script is not automated, and each part or chunk of code within it must be e
 
 1. Import the data. This tutorial's raw data is in EEGLAB's **.set format** (we converted it from **.mff** to **.set** format to meet BIDS requirements).
 
-[INSERT NEW SCREENSHOT]
+<img width="400" alt="load_data" src="https://github.com/gaffreylab/EEG-Microstate-Analysis-Tutorial/assets/131913466/d1edff3c-5197-42cf-8a3b-081013751db6">
 
 <br/>
 <br/>
