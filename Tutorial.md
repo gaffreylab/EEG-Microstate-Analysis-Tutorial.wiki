@@ -476,4 +476,4 @@ Press **Batch Process** and find your thresholded source localization file (or j
 
 You are ready to view your results in AFNI. You will need the volumes files you created for each microstate in the previous section and the template brain MRI file. In AFNI, select the brain MRI file as your underlay and one of the microstate volume files as your overlay. You should now see 3D sources on an MRI brain. 
 
-AFNI is advantageous because you can easily manipulate your data. For example, it is possible to demean and binarize sources, to calculate the overlap of sources or Dice coefficients between two source volumes, etc.. Demonstration of these manipulations is beyond the scope of the current tutorial for the time being.
+AFNI is advantageous because you can easily manipulate your data. For example, it is possible to demean and binarize sources, to calculate the overlap of sources or Dice coefficients between two source volumes, etc. Demonstration of these manipulations is beyond the scope of the current tutorial for the time being.
