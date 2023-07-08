@@ -1,6 +1,6 @@
 Tutorial EEG data were preprocessed using a custom pipeline, developed with microstate analysis in mind. Since microstate analysis is an analysis of scalp potential topographies, careful caution must be taken when removing or cleaning topographies that explain significant topographic variance. As such, this pipeline tries to strike a balance between removing noise (e.g., eye and muscle artifacts) and retaining topographic variance. While it was tested with developmental EEG data (i.e., infants and young children), it can be used to preprocess EEG data from most human populations with modifications to its parameters. Further, this preprocessing pipeline is tailored to the current tutorial's recording system (i.e., EGI) and data structure (i.e., multiple segments of video-watching). However, it can be modified to work with most other recording systems and data structures. 
 
-All preprocessing steps below are performed in [EEGLAB](https://sccn.ucsd.edu/eeglab/index.php) in [MATLAB](https://www.mathworks.com/products/matlab.html).
+All preprocessing steps below are performed in [EEGLAB](https://sccn.ucsd.edu/eeglab/index.php) in [MATLAB](https://www.mathworks.com/products/matlab.html). A basic level of MATLAB programming knowledge may be required to follow data preprocessing steps. Familiarity with EEGLAB may also be helpful.
 
 *** 
 
@@ -77,7 +77,7 @@ Six scripts are included:
 * Script 4A: **baby_rest_trim_subject.m**
 * Script 4B: **baby_rest_trim_loop.m**
 
-Scripts contain comments for each line (or chunk of lines) of code. Read through all script before preprocessing your data as modification to parameters may need adjustment. Also, before getting started, make sure EEGLAB, data, and scripts are in your MATLAB path.
+Scripts contain comments for each line (or chunk of lines) of code. Read through all scripts before preprocessing your data as modification to parameters may need adjustment. Also, before getting started, make sure EEGLAB, data, and scripts are in your MATLAB path.
 
 ***
 
@@ -85,11 +85,11 @@ Scripts contain comments for each line (or chunk of lines) of code. Read through
 
 Script File Name: **preparation.m**
 
-This script is not automated, and each part or chunk of code within it must be executed by hand. This tutorial's EEG data was recorded while infants watched several videos, preceded by an attention grabber and separated by breaks. The data contains markers for when each trial started, but not when each trial ended (silly us for not including end tags when recording data). Therefore, end markers must be inserted. Further, sometimes a trial was recorded even though some or all of it should not be used in analyses. Some reasons for this include: 1) baby was fussy and crying, 2) baby was not paying attention, or 3) baby was wiggling too much. This information was logged for each EEG session in a spreadsheet, but not on the actual EEG recording. Thus, these trials (or parts of them) must be removed by hand.
+This script is not automated, and each part or chunk of code within it must be executed by hand. This tutorial's EEG data was recorded while infants watched several videos, preceded by an attention grabber and separated by breaks. The data contains markers for when each trial started and ended, but we need to re-insert and re-label them. Further, sometimes a trial was recorded even though some or all of it should not be used in analyses. Some reasons for this include: 1) baby was fussy and crying, 2) baby was not paying attention, or 3) baby was wiggling too much. This information was logged for each EEG session in a spreadsheet, but not on the actual EEG recording. Thus, these trials (or parts of them) must be removed by hand. The [Files](https://github.com/gaffreylab/EEG-microstate-tutorial/wiki/Files) tab will include this log for download.
 
-1. Import the data. This tutorial's raw data is in EGI's **.mff format**.
+1. Import the data. This tutorial's raw data is in EEGLAB's **.set format** (we converted it from **.mff** to **.set** format to meet BIDS requirements).
 
-<img width="500" alt="scrip5_1_2" src="https://github.com/jamiegonzalez/idk/assets/131913466/c4f32b2c-8d47-4888-9980-6b4af95ba5f6">
+[INSERT NEW SCREENSHOT]
 
 <br/>
 <br/>
@@ -100,11 +100,11 @@ This script is not automated, and each part or chunk of code within it must be e
 
 3. Downsample the data from 1000 to 250 Hz. This reduces computation speed for other processes here and microstate analysis later. 
 
-4. Insert start and end markers. **Script 2: Inserting Events (Script File Name: create_events.m)** is called.
+4. Insert proper start and end markers. **Script 2: Inserting Events (Script File Name: create_events.m)** is called.
 
 5. Automatically remove data between trials (i.e., during breaks) based on event information that was added in the previous step.
 
-6. Delete trials that should not be included in analyses. This is done by hand in the EEGLAB GUI based on information logged in a spreadsheet.
+6. Delete trials that should not be included in analyses. This is done by hand in the EEGLAB GUI based on information logged in a spreadsheet provided in [Files](https://github.com/gaffreylab/EEG-microstate-tutorial/wiki/Files).
 * Recall from earlier: _Sometimes a trial was recorded even though some or all of it should not be used in analyses._
 * Spreadsheet can be downloaded from the [Files](https://github.com/gaffreylab/EEG-microstate-tutorial/wiki/Files) tab of this Wiki. 
 
@@ -112,7 +112,7 @@ This script is not automated, and each part or chunk of code within it must be e
 
 7. Save file in **.set** format in the **1_prep** folder.
 
-_Note._ If preprocessing your own EEG data, it is likely that you will not need to remove trials by hand or insert events (if you do you will have to write your own code or modify the current code because the **create_events.m** script is unlikely to work perfectly for you). In this case, you may want to copy and paste the code from steps 2 and 3 above (removing channels and downsampling) into **Script 3A**. This will make the entire preprocessing pipeline automatic. If you do this, you can skip **Script 1** and **Script 2**, and move right to **Script 3A**
+_Note._ If preprocessing your own EEG data, it is likely that you will not need to remove trials by hand or insert events (if you do you will have to write your own code or modify the current code because the **create_events.m** script is unlikely to work for you). In this case, you may want to copy and paste the code from steps 2 and 3 above (removing channels and downsampling) into **Script 3A**. This will make the entire preprocessing pipeline automatic. If you do this, you can skip **Script 1** and **Script 2**, and move right to **Script 3A**
 
 ***
 
@@ -120,7 +120,7 @@ _Note._ If preprocessing your own EEG data, it is likely that you will not need 
 
 Script File Name: **create_events.m**
 
-You do not need to do anything with this script. You do not even have to open it if you are preprocessing this tutorial's data because it is a function that is already embedded within **Script 1**. Just makes sure it is on your path or **Script 1** will not be able to call it. **Script 2** marks when each video started and ended with event tags. 
+You do not need to do anything with this script. You do not even have to open it if you are preprocessing this tutorial's data because it is a function that is already embedded within **Script 1**. Just makes sure it is on your path or **Script 1** will not be able to call it. **Script 2** marks when each video started and ended with proper event tags. 
 
 ***
 
@@ -128,12 +128,12 @@ You do not need to do anything with this script. You do not even have to open it
 
 Script File Name: **baby_rest_process_subject.m**
 
-This script provides all of the preprocessing steps that will be performed for each subject. You will never run this script, but you will edit data paths and, if needed (if processing your own data), parameters. This script will be called when you run **Script 3B**.
+This script provides all of the preprocessing steps that will be performed for each subject. You will never run this script, but you will edit data paths and, if needed (if processing your own data or want to change things up in general), parameters. This script will be called when you run **Script 3B**.
 
-1. Filter data (1 to 40 Hz bandpass; Hamming windowed sinc finite impulse response (FIR) filter). This bandpass is commonly used in microstate analysis, and helps ICA and ASR below.
+1. Filter data (1 to 40 Hz bandpass; Hamming windowed sinc finite impulse response (FIR) filter). This bandpass is commonly used in microstate analysis, and helps ICA and ASR below. 1 to 30 Hz would also be okay.
 
 2. Remove electrical line noise. Despite the 40 Hz low-pass filter, electrical line noise may still be present for some participants in this tutorial's data. It is cleaned using CleanLine. 
-* If you are not in the USA, you may need to modify some values in this line of code. 
+* If you are not in the USA, you may need to modify some values in this line of code (if processing your own data). 
 * If you are processing your own data and electrical line noise is not a concern of yours, you may remove this part of the code. 
 
 3. Remove bad channels. Criteria: 1) flat for more than 5 seconds, 2) contains more than 4 standard deviations of line noise relative to its signal (based on the total channel population), or 3) correlates at less than .8 to an estimate based on nearby channels.
@@ -221,4 +221,4 @@ Five themes of criteria (mix of subjective and objective) are used to assess dat
 5. **Final Data Duration**
 * At least X seconds of data must be available (you set X based on your analysis). This tutorial requires at least 300 seconds of clean, artifact-free data per participant. _Objective_
 
-Data that do not meet ALL criteria are removed from further analyses.
+We do not use data that do not meet ALL quality criteria.
