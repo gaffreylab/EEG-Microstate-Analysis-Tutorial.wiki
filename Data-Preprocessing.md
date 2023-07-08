@@ -219,6 +219,6 @@ Five themes of criteria (mix of subjective and objective) are used to assess dat
 * Visualization of channel power spectra must appear “normal” and “appropriate” (should be done by someone familiar with power spectra). _Subjective_
 
 5. **Final Data Duration**
-* At least X seconds of data must be available (you set X based on your analysis). This tutorial requires at least 300 seconds of clean, artifact-free data per participant. _Objective_
+* At least X seconds of data must be available (you set X based on your analysis). This tutorial requires at least 300 seconds of preprocessed data per participant. _Objective_
 
 We do not use data that do not meet ALL quality criteria.
