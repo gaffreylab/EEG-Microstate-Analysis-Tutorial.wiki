@@ -6,4 +6,4 @@ Click to go to Google Drive folder with files available for download:
 * [**Source Localization Files (8-11-month-old infants)**](https://drive.google.com/drive/folders/1l8dbPvmu3tLY5dptEDyBBWicMWKNpx7J?usp=drive_link)
 
 
-EEG data in **BIDS** format are available for download on **OpenNeuro**: [INSERT LINK]
+EEG data in **BIDS** format are available for download on **OpenNeuro** (Accession Number: ds004635): [https://openneuro.org/datasets/ds004635](https://openneuro.org/datasets/ds004635)
