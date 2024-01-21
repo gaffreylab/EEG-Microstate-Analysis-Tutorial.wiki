@@ -274,8 +274,29 @@ After the computation is done, the location you specified will contain a folder 
 
 <img width="400" alt="stage_2_3" src="https://github.com/jamiegonzalez/idk/assets/131913466/97645ce9-47a1-4e70-a6fa-0888b449d06a">
 
-Notice that at the top of this window, it says **Segmentation = 5** **MetaCrit = 1**. This means that the optimal microstate solution is five microstates. The five-microstate solution is also highlighted in red. You can click on the other two solutions and you will see the **Segmentation** number change as well as the **MetaCrit**, which is discussed in Cartool's **Reference Guide**. 
-* The following paper also summarizes the meta-criterion nicely: Bréchet, L., Brunet, D., Birot, G., Gruetter, R., Michel, C. M., & Jorge, J. (2019). Capturing the spatiotemporal dynamics of self-generated, task-initiated thoughts with EEG and fMRI. _Neuroimage_, 194, 82-92. [https://doi.org/10.1016/j.neuroimage.2019.03.029](https://doi-org.proxy.lib.duke.edu/10.1016/j.neuroimage.2019.03.029)
+Notice that at the top of this window, it says **Segmentation = 5** **MetaCrit = 1**. This means that the optimal microstate solution is five microstates according to the meta-criterion. The five-microstate solution is also highlighted in red. You can click on the other two solutions and you will see the **Segmentation** number change as well as the **MetaCrit**, which is discussed in Cartool's **Reference Guide**. 
+
+At the group-level, it is recommended to use the meta-criterion as guidance from which the researcher must interpret its suggestions based on previous research, their experience, and the type of data they are working with. For example, if the meta-criterion clearly shows a solution with a single maximum position, then the researcher should use that solution as the optimal one. However, if the meta-criterion shows multiple local maxima, the researcher must decide which solution is optimal rather than simply selecting the one with the highest value.
+
+Here, we provide a step-by-step guide for selecting the optimal number of microstates using the meta-criterion:
+
+> 1. Determine whether the meta-criterion shows a single maximum position or multiple local maxima:
+
+> > Single Local Maximum: 
+
+> > <img width="200" alt="image" src="https://github.com/gaffreylab/EEG-Microstate-Analysis-Tutorial/assets/131913466/6261c0a7-60c4-48de-b45f-b046bc6393c0">
+
+> > Multiple Local Maxima:
+
+> > <img width="200" alt="image" src="https://github.com/gaffreylab/EEG-Microstate-Analysis-Tutorial/assets/131913466/3cd801ad-1063-4e53-9e22-8678da227629">
+
+> 2. If single local maximum, select this solution. But always examine the topographies before proceeding to the backfitting stage.
+> 3. If multiple local maxima, examine topographies for each competing solution in decreasing order of the meta-criterion value. 
+> 4. Determine whether microstates represent those previously established in the literature. This can be done via visual inspection. Even better would be to use spatial correlation between the topographies of each solution and the topographies of those from previously published studies. One potential tool to do this can be found [here](https://github.com/ThomasKoenigBern/MS-Template-Explorer/tree/main). 
+> > _Note._ Sometimes a topography may appear to be a transition state. While clearly important, especially since the cluster analysis identified it as unique, this type of topography does not represent one of the canonical microstates. Rather, it likely indicates a highly common transition from one microstate to another.
+> 5. Based on this, select the most plausible solution with the highest meta-criterion value.
+
+> > The following paper also summarizes the meta-criterion nicely: Bréchet, L., Brunet, D., Birot, G., Gruetter, R., Michel, C. M., & Jorge, J. (2019). Capturing the spatiotemporal dynamics of self-generated, task-initiated thoughts with EEG and fMRI. _Neuroimage_, 194, 82-92. [https://doi.org/10.1016/j.neuroimage.2019.03.029](https://doi-org.proxy.lib.duke.edu/10.1016/j.neuroimage.2019.03.029)
 
 3. The **.ep** files are the different microstate solutions.
 * Since the optimal solution is five microstates, the relevant file with the five microstates is the one ending in **Resampled.05.(05).ep**.
