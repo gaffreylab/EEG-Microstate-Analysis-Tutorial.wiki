@@ -130,32 +130,28 @@ Script File Name: **baby_rest_process_subject.m**
 
 This script provides all of the preprocessing steps that will be performed for each subject. You will never run this script, but you will edit data paths and, if needed (if processing your own data or want to change things up in general), parameters. This script will be called when you run **Script 3B**.
 
-1. Filter data (1 to 20 Hz bandpass; Hamming windowed sinc finite impulse response (FIR) filter). You can also use 1 to 30 Hz or 40 Hz. Any of these options are ideal for ASR and ICA.
+1. Filter data (1 to 20 Hz bandpass; Hamming windowed sinc finite impulse response (FIR) filter). You can also use 1 to 30 or 40 Hz. Any of these options are fine and preferred for ASR and ICA. We used a 20 Hz cutoff to minimize high frequency noise. 
 
-2. Remove electrical line noise. Despite the 40 Hz low-pass filter, electrical line noise may still be present for some participants in this tutorial's data. It is cleaned using CleanLine. 
-* If you are not in the USA, you may need to modify some values in this line of code (if processing your own data). 
-* If you are processing your own data and electrical line noise is not a concern of yours, you may remove this part of the code. 
+2. Remove bad channels. Criteria: 1) flat for more than 5 seconds, 2) contains more than 4 standard deviations of line noise relative to its signal (based on the total channel population), or 3) correlates at less than .8 to an estimate based on nearby channels.
 
-3. Remove bad channels. Criteria: 1) flat for more than 5 seconds, 2) contains more than 4 standard deviations of line noise relative to its signal (based on the total channel population), or 3) correlates at less than .8 to an estimate based on nearby channels.
+3. Interpolate bad channels using spherical splines.
 
-4. Interpolate bad channels using spherical splines.
+4. Re-reference data to the average.
 
-5. Re-reference data to the average.
-
-6. Create a copy of the data, remove artifacted portions with Artifact Subspace Reconstruction (ASR), and re-reference the data again. 
+5. Create a copy of the data, remove artifacted portions with Artifact Subspace Reconstruction (ASR), and re-reference the data again. 
 * For ASR, burst criterion or maximum acceptable 0.5 second window standard deviation is set conservatively to 20.
 * Data are removed, not reconstructed, and on a copy of the data. 
 * Additional periods of data are marked as bad if a channel’s power exceeds 7 standard deviations; periods are removed only if more than 25% of channels during a given period are marked as bad.
 
-7. Perform extended infomax ICA with PCA dimension reduction (50 PCA components) on resulting data from previous step and flag components related to eye or muscle artifacts. 
+6. Perform extended infomax ICA with PCA dimension reduction (50 PCA components) on resulting data from previous step and flag components related to eye or muscle artifacts. 
 * PCA is needed given the large number of channels and relatively small number of data points. Rule-of-thumb from [SCCN](https://sccn.ucsd.edu/wiki/Makoto%27s_preprocessing_pipeline#Is_using_PCA_absolutely_bad_for_ICA.3F_.2812.2F03.2F2021_updated..29): To estimate minimum data length for ICA... (number of electrodes)^2 * k, where k is minimum 20 to 30. If processing your own data, you may need to change the number of PCA components from 50 to something else. 
 * Components with >= 70% of being related to eye or muscle artifacts are flagged using ICLabel. [See here](https://labeling.ucsd.edu/tutorial) for more info on how ICLabel works. If processing your own data, you may want to change the threshold or types of ICA components that are removed. 
 
-8. Copy ICA fields to full-length data and remove flagged components. Full-length data = data just before ASR removed portions containing artifacts. All following steps are performed on this full-length data set. In this way, ASR is only used to feed ICA clean data to maximize its performance, but otherwise full length data is retained. 
+7. Copy ICA fields to full-length data and remove flagged components. Full-length data = data just before ASR removed portions containing artifacts. All following steps are performed on this full-length data set. In this way, ASR is only used to feed ICA clean data to maximize its performance, but otherwise full length data is retained. 
 
-9. Segment data into non-overlapping 1-second epochs.
+8. Segment data into non-overlapping 1-second epochs.
 
-10. Epoch-level artifact rejection and epoch-level channel interpolation with TBT plugin. Epochs are removed if they have: At least 10 channels with 1) amplitudes greater than 150 μV or less than -150 μV, or 2) joint probabilities (i.e., probabilities of activity) above 3 standard deviations for local or global thresholds. If less than 10 channels meet rejection criteria, the epoch is not removed, but the channels are interpolated for that epoch only. 
+9. Epoch-level artifact rejection and epoch-level channel interpolation with TBT plugin. Epochs are removed if they have: At least 10 channels with 1) amplitudes greater than 150 μV or less than -150 μV, or 2) joint probabilities (i.e., probabilities of activity) above 3 standard deviations for local or global thresholds. If less than 10 channels meet rejection criteria, the epoch is not removed, but the channels are interpolated for that epoch only. 
 * If processing your own data, you may want to change some values here. For example, 150 μV/-150 μV may be too conservative for adults. 
 
 ***
