@@ -31,7 +31,7 @@ All preprocessing steps below are performed in [EEGLAB](https://sccn.ucsd.edu/ee
 
 Tutorial EEG data can be downloaded from the [Files](https://github.com/gaffreylab/EEG-microstate-tutorial/wiki/Files) tab of this Wiki. 
 
-This tutorial's manuscript [INSERT CITATION WITH LINK] includes EEG data acquisition details. Briefly... 
+This tutorial's [manuscript](https://link.springer.com/article/10.1007/s10548-024-01043-5) includes EEG data acquisition details. Briefly... 
 * Infants watched up to 10, 90-second videos (i.e., they watched as much as they could before getting fussy).
 * Before each 90-second video, an attention grabber appear for 3 seconds.
 * In between each video, infants were allowed to take a break. Data during these periods was recorded, but should not be used.
@@ -130,7 +130,7 @@ Script File Name: **baby_rest_process_subject.m**
 
 This script provides all of the preprocessing steps that will be performed for each subject. You will never run this script, but you will edit data paths and, if needed (if processing your own data or want to change things up in general), parameters. This script will be called when you run **Script 3B**.
 
-1. Filter data (1 to 40 Hz bandpass; Hamming windowed sinc finite impulse response (FIR) filter). This bandpass is commonly used in microstate analysis, and helps ICA and ASR below. 1 to 30 Hz would also be okay.
+1. Filter data (1 to 20 Hz bandpass; Hamming windowed sinc finite impulse response (FIR) filter). You can also use 1 to 30 Hz or 40 Hz. Any of these options are ideal for ASR and ICA.
 
 2. Remove electrical line noise. Despite the 40 Hz low-pass filter, electrical line noise may still be present for some participants in this tutorial's data. It is cleaned using CleanLine. 
 * If you are not in the USA, you may need to modify some values in this line of code (if processing your own data). 
