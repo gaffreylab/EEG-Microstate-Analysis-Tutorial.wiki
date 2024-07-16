@@ -145,14 +145,18 @@ This script provides all of the preprocessing steps that will be performed for e
 
 6. Perform extended infomax ICA with PCA dimension reduction (50 PCA components) on resulting data from previous step and flag components related to eye or muscle artifacts. 
 * PCA is needed given the large number of channels and relatively small number of data points. Rule-of-thumb from [SCCN](https://sccn.ucsd.edu/wiki/Makoto%27s_preprocessing_pipeline#Is_using_PCA_absolutely_bad_for_ICA.3F_.2812.2F03.2F2021_updated..29): To estimate minimum data length for ICA... (number of electrodes)^2 * k, where k is minimum 20 to 30. If processing your own data, you may need to change the number of PCA components from 50 to something else. 
-* Components with >= 70% of being related to eye or muscle artifacts are flagged using ICLabel. [See here](https://labeling.ucsd.edu/tutorial) for more info on how ICLabel works. If processing your own data, you may want to change the threshold or types of ICA components that are removed. 
+* Components with >= 70% of being related to any kind of artifacts are flagged using ICLabel. [See here](https://labeling.ucsd.edu/tutorial) for more info on how ICLabel works. If processing your own data, you may want to change the threshold or types of ICA components that are removed. 
 
 7. Copy ICA fields to full-length data and remove flagged components. Full-length data = data just before ASR removed portions containing artifacts. All following steps are performed on this full-length data set. In this way, ASR is only used to feed ICA clean data to maximize its performance, but otherwise full length data is retained. 
 
 8. Segment data into non-overlapping 1-second epochs.
 
-9. Epoch-level artifact rejection and epoch-level channel interpolation with TBT plugin. Epochs are removed if they have: At least 10 channels with 1) amplitudes greater than 150 μV or less than -150 μV, or 2) joint probabilities (i.e., probabilities of activity) above 3 standard deviations for local or global thresholds. If less than 10 channels meet rejection criteria, the epoch is not removed, but the channels are interpolated for that epoch only. 
+9. Epoch-level artifact rejection and epoch-level channel interpolation with TBT plugin in 2 steps.
+* First, to remove data containing residual eye-related artifacts, epochs were removed if any one of six frontal channels contained amplitudes > 150 or < -150 µV.
+* Second, epochs are removed if they have: At least 10 channels with 1) amplitudes greater than 150 μV or less than -150 μV, 2) joint probabilities (i.e., probabilities of plausible activity) above 3 standard deviations for local or global thresholds, or 3) a > 100 µV maximum-minimum amplitude difference between data samples. If less than 10 channels meet rejection criteria, the epoch is not removed, but the channels are interpolated for that epoch only. 
 * If processing your own data, you may want to change some values here. For example, 150 μV/-150 μV may be too conservative for adults. 
+
+10. Data are re-referenced to the average a final time.
 
 ***
 
